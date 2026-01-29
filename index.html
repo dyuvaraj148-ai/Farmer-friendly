@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Agricultural Lands & Crops</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🌾 Farmers Friend 🌾</h1>
+            <div class="nav-right">
+                <button class="nav-btn" onclick="goHome()" id="btn-home">Home</button>
+                <div class="lang-selector">
+                    <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">English ▾</button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="en">English</button>
+                        <button class="lang-option" data-lang="hi">हिंदी</button>
+                        <button class="lang-option" data-lang="te">తెలుగు</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="hero-section">
+            <h1 id="hero-title">Discover Indian Agricultural Lands</h1>
+            <p id="hero-subtitle">Select the soil type to explore the crops that grow there</p>
+        </div>
+
+        <div class="land-grid" id="land-container">
+            <!-- Land types will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Land Detail Page -->
+    <div id="land-page" class="page">
+        <div class="breadcrumb">
+            <button onclick="goHome()" id="breadcrumb-home">Home</button>
+            <span>/</span>
+            <span id="land-breadcrumb"></span>
+        </div>
+
+        <div class="land-detail-header">
+            <img id="land-image" src="" alt="" class="land-detail-image">
+            <div class="land-info">
+                <h1 id="land-title"></h1>
+                <p id="land-description"></p>
+            </div>
+        </div>
+
+        <h2 id="crops-by-season">Crops by Season</h2>
+        <div class="season-tabs">
+            <button class="season-tab active" id="tab-monsoon" onclick="showSeason('MONSOON')">Monsoon</button>
+            <button class="season-tab" id="tab-winter" onclick="showSeason('WINTER')">Winter</button>
+            <button class="season-tab" id="tab-summer" onclick="showSeason('SUMMER')">Summer</button>
+        </div>
+
+        <div class="crops-grid" id="crops-container">
+            <!-- Crops will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Crop Detail Page -->
+    <div id="crop-page" class="page">
+        <div class="breadcrumb">
+            <button onclick="goHome()">Home</button>
+            <span>/</span>
+            <button id="crop-land-link" onclick="goBackToLand()"></button>
+            <span>/</span>
+            <span id="crop-breadcrumb"></span>
+        </div>
+
+        <div class="crop-detail">
+            <div class="crop-detail-header">
+                <img id="crop-image" src="" alt="" class="crop-image">
+                <div class="crop-info">
+                    <h1 id="crop-title"></h1>
+                    <p id="crop-season-badge" class="season-badge"></p>
+                </div>
+            </div>
+
+            <div class="crop-details-section">
+                <h2 id="crop-details-heading">Crop Details</h2>
+                <div id="crop-details" class="details-content">
+                    <!-- Details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Indian Agricultural Guide. All rights reserved.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
